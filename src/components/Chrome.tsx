@@ -182,12 +182,16 @@ function QrLightbox({ onClose }: { onClose: () => void }) {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/90 p-6 backdrop-blur-md"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-ink p-6"
       role="dialog"
       aria-modal="true"
       aria-label="Código QR de AniZen ampliado"
       onClick={onClose}
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_45%_at_50%_42%,rgb(158_65_211/0.22),transparent_70%)]"
+      />
       <figure
         className="relative w-[min(88vmin,520px)] rounded-2xl border border-line bg-paper p-6 shadow-2xl md:p-8"
         onClick={(e) => e.stopPropagation()}
