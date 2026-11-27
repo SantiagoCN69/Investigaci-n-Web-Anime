@@ -7,7 +7,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[100svh] items-end overflow-hidden pb-12 pt-28 md:pb-16"
+      className="items-center relative flex min-h-[100svh] overflow-hidden pb-12 pt-28 md:pb-16"
     >
       <div className="pointer-events-none absolute right-[4vw] top-1/2 w-[min(38vw,58vh,500px)] -translate-y-1/2 opacity-70 max-md:-right-[24vw] max-md:top-[18vh] max-md:w-[82vw] max-md:translate-y-0 max-md:opacity-20">
         <LogoMark animate className="w-full" />
@@ -24,14 +24,6 @@ export function Hero() {
             </span>
           ))}
         </h1>
-        <div className="mt-12 grid items-end gap-8 md:grid-cols-12">
-          <Reveal delay={500} className="md:col-span-5">
-            <p className="max-w-[40ch] text-lg text-mute">
-              Investigación UX sobre cómo los colombianos buscan, consumen y organizan anime, y las
-              decisiones de interfaz detrás de AniZen.
-            </p>
-          </Reveal>
-        </div>
       </div>
     </section>
   );
