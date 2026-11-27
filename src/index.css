@@ -929,7 +929,9 @@
 }
 
 .resource-marquee {
-  overflow: hidden;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
   -webkit-mask-image: linear-gradient(
     90deg,
     transparent 0,
@@ -946,6 +948,10 @@
   );
 }
 
+.resource-marquee::-webkit-scrollbar {
+  display: none;
+}
+
 .resource-marquee__track {
   display: flex;
   width: max-content;
@@ -960,24 +966,7 @@
 .resource-marquee__set > button {
   width: 10.5rem;
   flex: none;
-}
-
-@keyframes resource-marquee-scroll {
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .resource-marquee__track {
-    animation: resource-marquee-scroll 55s linear infinite;
-    will-change: transform;
-  }
-
-  .resource-marquee:hover .resource-marquee__track,
-  .resource-marquee:focus-within .resource-marquee__track {
-    animation-play-state: paused;
-  }
+  scroll-snap-align: start;
 }
 
 .section-compact {

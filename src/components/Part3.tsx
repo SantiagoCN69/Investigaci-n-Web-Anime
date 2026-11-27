@@ -679,6 +679,20 @@ function ResourceVisual({
 export function Fuentes() {
   const [active, setActive] = useState(0);
   const selected = recursos[active];
+  const marqueeRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = marqueeRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      e.preventDefault();
+      const delta = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+      el.scrollLeft += delta;
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, []);
 
   return (
     <section id="fuentes" className="section-standard-top border-t border-line bg-ink-2 pb-14">
@@ -737,48 +751,42 @@ export function Fuentes() {
           </div>
 
           <div
+            ref={marqueeRef}
             className="resource-marquee mt-6 py-6"
             aria-label="Carrusel de recursos de estudio"
             role="group"
           >
             <div className="resource-marquee__track">
-              {[0, 1].map((copy) => (
-                <div
-                  key={copy}
-                  className="resource-marquee__set"
-                  aria-hidden={copy === 1 || undefined}
-                >
-                  {recursos.map((resource, i) => (
-                    <button
-                      key={`${resource.title}-${copy}`}
-                      type="button"
-                      tabIndex={copy === 1 ? -1 : undefined}
-                      onClick={() => setActive(i)}
-                      onFocus={() => setActive(i)}
-                      aria-pressed={active === i}
-                      aria-label={`Mostrar ${resource.title}`}
-                      title={resource.title}
-                      className={`group min-w-0 border text-left transition-colors duration-300 ${
+              <div className="resource-marquee__set">
+                {recursos.map((resource, i) => (
+                  <button
+                    key={resource.title}
+                    type="button"
+                    onClick={() => setActive(i)}
+                    onFocus={() => setActive(i)}
+                    aria-pressed={active === i}
+                    aria-label={`Mostrar ${resource.title}`}
+                    title={resource.title}
+                    className={`group min-w-0 border text-left transition-colors duration-300 ${
+                      active === i
+                        ? "border-accent bg-accent/5"
+                        : "border-line bg-ink hover:border-paper/30"
+                    }`}
+                  >
+                    <ResourceVisual resource={resource} decorative />
+                    <span
+                      className={`block truncate border-t border-line px-3 py-3 text-sm transition-colors ${
                         active === i
-                          ? "border-accent bg-accent/5"
-                          : "border-line bg-ink hover:border-paper/30"
+                          ? "text-paper"
+                          : "text-mute group-hover:text-paper"
                       }`}
+                      style={{ fontFamily: "'Golos:Medium', 'Golos Text', sans-serif" }}
                     >
-                      <ResourceVisual resource={resource} decorative />
-                      <span
-                        className={`block truncate border-t border-line px-3 py-3 text-sm transition-colors ${
-                          active === i
-                            ? "text-paper"
-                            : "text-mute group-hover:text-paper"
-                        }`}
-                        style={{ fontFamily: "'Golos:Medium', 'Golos Text', sans-serif" }}
-                      >
-                        {resource.title}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              ))}
+                      {resource.title}
+                    </span>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </Reveal>
