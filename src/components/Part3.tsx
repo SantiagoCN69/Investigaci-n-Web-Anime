@@ -719,10 +719,6 @@ export function Fuentes() {
                   >
                     {selected.category}
                   </span>
-                  <span className="mono tabular-nums text-dim">
-                    {String(active + 1).padStart(2, "0")} /{" "}
-                    {String(recursos.length).padStart(2, "0")}
-                  </span>
                 </div>
                 <h3
                   className="mt-8 text-3xl font-semibold md:text-4xl"
@@ -736,18 +732,6 @@ export function Fuentes() {
                 >
                   {selected.description}
                 </p>
-              </div>
-              <div className="mt-10">
-                <div className="mb-3 flex justify-between text-[10px] text-dim">
-                  <span className="mono">Índice visual</span>
-                  <span className="mono">Selecciona para explorar</span>
-                </div>
-                <div className="h-px bg-line">
-                  <div
-                    className="h-full origin-left bg-accent transition-transform duration-500"
-                    style={{ transform: `scaleX(${(active + 1) / recursos.length})` }}
-                  />
-                </div>
               </div>
             </div>
           </div>
@@ -773,16 +757,11 @@ export function Fuentes() {
                 }`}
               >
                 <ResourceVisual resource={resource} decorative />
-                <span className="flex items-center justify-between gap-3 border-t border-line px-3 py-3">
-                  <span
-                    className={`truncate text-sm ${active === i ? "text-paper" : "text-mute"}`}
-                    style={{ fontFamily: "'Golos:Medium', 'Golos Text', sans-serif" }}
-                  >
-                    {resource.title}
-                  </span>
-                  <span className={`mono ${active === i ? "text-accent-hi" : "text-dim"}`}>
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
+                <span
+                  className={`block truncate border-t border-line px-3 py-3 text-sm transition-colors ${active === i ? "text-paper" : "text-mute group-hover:text-paper"}`}
+                  style={{ fontFamily: "'Golos:Medium', 'Golos Text', sans-serif" }}
+                >
+                  {resource.title}
                 </span>
               </button>
             ))}
