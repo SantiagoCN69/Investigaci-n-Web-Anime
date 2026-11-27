@@ -59,8 +59,6 @@ const PARTICIPANT_TONES = ["#9e41d3", "#f2a93b", "#3ec6d8", "#e86a92", "#d5a9f0"
 const toneOf = (n: number) => PARTICIPANT_TONES[n - 1] ?? "#d5a9f0";
 
 const CAROUSEL_MS = 6000;
-const EDGE_MASK =
-  "linear-gradient(90deg, transparent, black 14%, black 86%, transparent)";
 
 function Chevron({ dir }: { dir: "left" | "right" }) {
   return (
@@ -141,8 +139,7 @@ function ResultadosCarousel() {
     >
       <div
         ref={viewportRef}
-        className="overflow-hidden px-2 pt-10 pb-4 sm:px-0 sm:pt-10 sm:pb-2"
-        style={{ maskImage: EDGE_MASK, WebkitMaskImage: EDGE_MASK }}
+        className="report-carousel__viewport overflow-hidden pt-10 pb-4 sm:pt-10 sm:pb-2"
         onTouchStart={(e) => {
           touchX.current = e.touches[0].clientX;
         }}
@@ -177,7 +174,7 @@ function ResultadosCarousel() {
               <div
                 key={p.n}
                 data-slide
-                className={`report-carousel__slide w-[82%] shrink-0 sm:w-[60%] lg:w-[44%] ${state}`}
+                className={`report-carousel__slide w-full shrink-0 sm:w-[60%] lg:w-[44%] ${state}`}
               >
                 <article
                   className={`flex h-full min-h-[15rem] flex-col border p-5 sm:min-h-[20rem] sm:p-6 md:min-h-[23rem] md:p-8 ${

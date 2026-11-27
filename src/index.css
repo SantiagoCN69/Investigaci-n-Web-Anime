@@ -1051,6 +1051,13 @@
   animation: report-card-in 800ms var(--ease-out-expo) both;
 }
 
+@media (min-width: 40rem) {
+  .report-carousel__viewport {
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 14%, black 86%, transparent);
+    mask-image: linear-gradient(90deg, transparent, black 14%, black 86%, transparent);
+  }
+}
+
 @keyframes ticker-slam {
   0% {
     opacity: 0;
