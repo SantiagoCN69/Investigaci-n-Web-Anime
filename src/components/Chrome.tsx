@@ -17,10 +17,25 @@ export function Nav() {
   const [active, setActive] = useState("");
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
   useEffect(() => {
+    let lastY = window.scrollY;
     const on = () => {
-      const h = document.documentElement;
-      setSolid(h.scrollTop > 60);
+      const y = window.scrollY;
+      setSolid(y > 60);
+      if (y < 80) {
+        lastY = y;
+        setHidden(false);
+      } else {
+        const delta = y - lastY;
+        if (delta > 8) {
+          lastY = y;
+          setHidden(true);
+        } else if (delta < -8) {
+          lastY = y;
+          setHidden(false);
+        }
+      }
       let cur = "";
       for (const [id] of NAV) {
         const el = document.getElementById(id);
@@ -49,7 +64,8 @@ export function Nav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div
-        className={`transition-[background,backdrop-filter] duration-500 ${solid ? "bg-ink/80 backdrop-blur-md" : ""}`}
+        inert={hidden && !open}
+        className={`transition-[background,backdrop-filter,translate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${solid ? "bg-ink/80 backdrop-blur-md" : ""} ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}
       >
         <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-6 md:px-10">
           <a href="#top" data-action className="flex min-h-11 items-center gap-2.5">
