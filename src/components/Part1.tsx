@@ -7,7 +7,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="items-end md:items-center relative flex min-h-[100svh] overflow-hidden pb-12 pt-28 md:pb-16"
+      className="items-end md:items-center relative flex min-h-[100svh] overflow-hidden pb-20 md:pb-12 pt-28 md:pb-16"
     >
       <div className="pointer-events-none absolute right-[4vw] top-1/2 w-[min(38vw,58vh,500px)] -translate-y-1/2 opacity-70 max-md:-right-[24vw] max-md:top-[18vh] max-md:w-[82vw] max-md:translate-y-0 max-md:opacity-20">
         <LogoMark animate className="w-full" />
