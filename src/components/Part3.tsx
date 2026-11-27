@@ -684,14 +684,48 @@ export function Fuentes() {
   useEffect(() => {
     const el = marqueeRef.current;
     if (!el) return;
+    const firstSet = el.querySelector<HTMLElement>(".resource-marquee__set");
+    if (!firstSet) return;
+    const buttons = Array.from(firstSet.querySelectorAll("button"));
+    const step =
+      buttons.length > 1
+        ? buttons[1].offsetLeft - buttons[0].offsetLeft
+        : firstSet.offsetWidth;
+    let setWidth = firstSet.offsetWidth;
+    let acc = 0;
+
+    const goTo = (target: number) => {
+      const wrapped = ((target % setWidth) + setWidth) % setWidth;
+      el.scrollTo({ left: wrapped, behavior: "smooth" });
+    };
+
+    const onScroll = () => {
+      if (setWidth > 0 && el.scrollLeft >= setWidth) el.scrollLeft -= setWidth;
+    };
     const onWheel = (e: WheelEvent) => {
       if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
       e.preventDefault();
       const delta = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
-      el.scrollLeft += delta;
+      acc += delta;
+      const threshold = step * 0.6;
+      if (Math.abs(acc) >= threshold && step > 0) {
+        const dir = acc > 0 ? 1 : -1;
+        const nearest = Math.round(el.scrollLeft / step) * step;
+        goTo(nearest + dir * step);
+        acc = 0;
+      }
     };
+    const onResize = () => {
+      setWidth = firstSet.offsetWidth;
+    };
+    el.addEventListener("scroll", onScroll, { passive: true });
     el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
+    window.addEventListener("resize", onResize);
+    return () => {
+      el.removeEventListener("scroll", onScroll);
+      el.removeEventListener("wheel", onWheel);
+      window.removeEventListener("resize", onResize);
+    };
   }, []);
 
   return (
@@ -757,36 +791,43 @@ export function Fuentes() {
             role="group"
           >
             <div className="resource-marquee__track">
-              <div className="resource-marquee__set">
-                {recursos.map((resource, i) => (
-                  <button
-                    key={resource.title}
-                    type="button"
-                    onClick={() => setActive(i)}
-                    onFocus={() => setActive(i)}
-                    aria-pressed={active === i}
-                    aria-label={`Mostrar ${resource.title}`}
-                    title={resource.title}
-                    className={`group min-w-0 border text-left transition-colors duration-300 ${
-                      active === i
-                        ? "border-accent bg-accent/5"
-                        : "border-line bg-ink hover:border-paper/30"
-                    }`}
-                  >
-                    <ResourceVisual resource={resource} decorative />
-                    <span
-                      className={`block truncate border-t border-line px-3 py-3 text-sm transition-colors ${
+              {[0, 1].map((copy) => (
+                <div
+                  key={copy}
+                  className="resource-marquee__set"
+                  aria-hidden={copy === 1 || undefined}
+                >
+                  {recursos.map((resource, i) => (
+                    <button
+                      key={`${resource.title}-${copy}`}
+                      type="button"
+                      tabIndex={copy === 1 ? -1 : undefined}
+                      onClick={() => setActive(i)}
+                      onFocus={() => setActive(i)}
+                      aria-pressed={active === i}
+                      aria-label={`Mostrar ${resource.title}`}
+                      title={resource.title}
+                      className={`group min-w-0 border text-left transition-colors duration-300 ${
                         active === i
-                          ? "text-paper"
-                          : "text-mute group-hover:text-paper"
+                          ? "border-accent bg-accent/5"
+                          : "border-line bg-ink hover:border-paper/30"
                       }`}
-                      style={{ fontFamily: "'Golos:Medium', 'Golos Text', sans-serif" }}
                     >
-                      {resource.title}
-                    </span>
-                  </button>
-                ))}
-              </div>
+                      <ResourceVisual resource={resource} decorative />
+                      <span
+                        className={`block truncate border-t border-line px-3 py-3 text-sm transition-colors ${
+                          active === i
+                            ? "text-paper"
+                            : "text-mute group-hover:text-paper"
+                        }`}
+                        style={{ fontFamily: "'Golos:Medium', 'Golos Text', sans-serif" }}
+                      >
+                        {resource.title}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              ))}
             </div>
           </div>
         </Reveal>
