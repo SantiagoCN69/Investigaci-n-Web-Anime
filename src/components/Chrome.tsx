@@ -214,14 +214,6 @@ function QrLightbox({ onClose }: { onClose: () => void }) {
           Escanea con tu cámara para abrir{" "}
           <span className="text-accent-hi">ani.zenlite.workers.dev</span>
         </figcaption>
-        <a
-          href="/assets/qr-final.png"
-          download="qr-anizen.png"
-          className="mono mt-4 flex min-h-11 items-center justify-center border border-line text-paper transition-colors hover:border-accent-hi/60 hover:text-accent-hi"
-          onClick={(e) => e.stopPropagation()}
-        >
-          Descargar imagen
-        </a>
       </figure>
     </div>,
     document.body,
