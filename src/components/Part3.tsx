@@ -737,34 +737,49 @@ export function Fuentes() {
           </div>
 
           <div
-            className="resource-scroll mt-6 grid auto-cols-[minmax(10.5rem,1fr)] grid-flow-col gap-3 overflow-x-auto px-1 pb-6 pt-1"
-            aria-label="Selector de recursos de estudio"
+            className="resource-marquee mt-6 py-6"
+            aria-label="Carrusel de recursos de estudio"
             role="group"
           >
-            {recursos.map((resource, i) => (
-              <button
-                key={resource.title}
-                type="button"
-                onClick={() => setActive(i)}
-                onFocus={() => setActive(i)}
-                aria-pressed={active === i}
-                aria-label={`Mostrar ${resource.title}`}
-                title={resource.title}
-                className={`group min-w-0 border text-left transition-colors duration-300 ${
-                  active === i
-                    ? "border-accent bg-accent/5"
-                    : "border-line bg-ink hover:border-paper/30"
-                }`}
-              >
-                <ResourceVisual resource={resource} decorative />
-                <span
-                  className={`block truncate border-t border-line px-3 py-3 text-sm transition-colors ${active === i ? "text-paper" : "text-mute group-hover:text-paper"}`}
-                  style={{ fontFamily: "'Golos:Medium', 'Golos Text', sans-serif" }}
+            <div className="resource-marquee__track">
+              {[0, 1].map((copy) => (
+                <div
+                  key={copy}
+                  className="resource-marquee__set"
+                  aria-hidden={copy === 1 || undefined}
                 >
-                  {resource.title}
-                </span>
-              </button>
-            ))}
+                  {recursos.map((resource, i) => (
+                    <button
+                      key={`${resource.title}-${copy}`}
+                      type="button"
+                      tabIndex={copy === 1 ? -1 : undefined}
+                      onClick={() => setActive(i)}
+                      onFocus={() => setActive(i)}
+                      aria-pressed={active === i}
+                      aria-label={`Mostrar ${resource.title}`}
+                      title={resource.title}
+                      className={`group min-w-0 border text-left transition-colors duration-300 ${
+                        active === i
+                          ? "border-accent bg-accent/5"
+                          : "border-line bg-ink hover:border-paper/30"
+                      }`}
+                    >
+                      <ResourceVisual resource={resource} decorative />
+                      <span
+                        className={`block truncate border-t border-line px-3 py-3 text-sm transition-colors ${
+                          active === i
+                            ? "text-paper"
+                            : "text-mute group-hover:text-paper"
+                        }`}
+                        style={{ fontFamily: "'Golos:Medium', 'Golos Text', sans-serif" }}
+                      >
+                        {resource.title}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </Reveal>
       </div>

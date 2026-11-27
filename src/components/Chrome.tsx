@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { LogoWordmark } from "./Logo";
 import { useScrollProgress } from "../hooks";
 
@@ -150,7 +151,65 @@ export function ScrollTitle({
 
 export const wrap = "mx-auto w-full max-w-[1320px] px-6 md:px-10";
 
+function QrLightbox({ onClose }: { onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [onClose]);
+
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/90 p-6 backdrop-blur-md"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Código QR de AniZen ampliado"
+      onClick={onClose}
+    >
+      <figure
+        className="relative w-[min(88vmin,520px)] rounded-2xl border border-line bg-paper p-6 shadow-2xl md:p-8"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Cerrar código QR"
+          className="absolute -right-3 -top-3 flex size-10 items-center justify-center rounded-full border border-line bg-ink text-xl text-paper transition-colors hover:bg-ink-2 hover:text-accent-hi"
+        >
+          ×
+        </button>
+        <img
+          src="/assets/qr-final.png"
+          alt="Código QR para abrir AniZen en tu dispositivo"
+          className="mx-auto size-full max-h-[70vmin] w-auto rounded-lg"
+          draggable={false}
+        />
+        <figcaption className="mono mt-5 text-center text-xs text-dim">
+          Escanea con tu cámara para abrir{" "}
+          <span className="text-accent-hi">ani.zenlite.workers.dev</span>
+        </figcaption>
+        <a
+          href="/assets/qr-final.png"
+          download="qr-anizen.png"
+          className="mono mt-4 flex min-h-11 items-center justify-center border border-line text-paper transition-colors hover:border-accent-hi/60 hover:text-accent-hi"
+          onClick={(e) => e.stopPropagation()}
+        >
+          Descargar imagen
+        </a>
+      </figure>
+    </div>,
+    document.body,
+  );
+}
+
 export function Footer() {
+  const [qrOpen, setQrOpen] = useState(false);
   return (
     <footer className="relative z-10 border-t border-line bg-ink">
       <div className={`${wrap} py-14 md:py-20`}>
@@ -172,31 +231,40 @@ export function Footer() {
           </div>
 
           <div className="space-y-3 md:col-span-4 md:col-start-9">
-            <a
-              href="https://ani.zenlite.workers.dev/"
-              target="_blank"
-              rel="noreferrer"
+            <div
+              role="link"
+              tabIndex={0}
+              onClick={() => window.open("https://ani.zenlite.workers.dev/", "_blank", "noreferrer")}
+              onKeyDown={(e) => {
+                if (e.key === "Enter")
+                  window.open("https://ani.zenlite.workers.dev/", "_blank", "noreferrer");
+              }}
               data-action
-              className="group block border border-accent/40 bg-accent/5 p-5 transition-colors duration-300 hover:border-accent-hi/70 hover:bg-accent/10"
-              aria-label="Visitar la WAPP de AniZen, se abre en una pestaña nueva"
+              className="group relative cursor-pointer border border-accent/40 bg-accent/5 p-5 transition-colors duration-300 hover:border-accent-hi/70 hover:bg-accent/10"
             >
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setQrOpen(true);
+                }}
+                data-action
+                className="absolute right-3 top-3"
+                aria-label="Ampliar el código QR de AniZen"
+                title="Escanea o toca para ampliar el QR"
+              >
+                <img
+                  src="/assets/qr-final.png"
+                  alt="Código QR para abrir AniZen"
+                  className="size-14 rounded-md border border-accent/30 bg-paper p-1 transition-transform duration-500 group-hover:scale-105 md:size-16"
+                />
+              </button>
               <span className="mono text-accent-hi">WAPP en línea</span>
-              <span className="mt-5 flex items-end justify-between gap-4">
-                <span className="break-all text-lg font-medium">ani.zenlite.workers.dev</span>
-                <svg
-                  viewBox="0 0 24 24"
-                  className="size-6 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M7 17 17 7M8 7h9v9" />
-                </svg>
+              <span className="mt-5 block break-all text-lg font-medium">ani.zenlite.workers.dev</span>
+              <span className="mono mt-.5 block text-right text-xs text-accent-hi opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                abrir ↗
               </span>
-            </a>
+            </div>
             <a
               href="https://github.com/SantiagoCN69/Anime-FLV-LITE"
               target="_blank"
@@ -227,6 +295,7 @@ export function Footer() {
           </div>
         </div>
       </div>
+      {qrOpen && <QrLightbox onClose={() => setQrOpen(false)} />}
     </footer>
   );
 }
