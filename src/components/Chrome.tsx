@@ -207,7 +207,7 @@ function QrLightbox({ onClose }: { onClose: () => void }) {
         <img
           src="/assets/qr-final.png"
           alt="Código QR para abrir AniZen en tu dispositivo"
-          className="mx-auto size-full max-h-[70vmin] w-auto rounded-lg"
+          className="mx-auto size-full max-h-[70vmin] w-auto rounded-lg bg-white object-contain p-3"
           draggable={false}
         />
         <figcaption className="mono mt-5 text-center text-xs text-dim">
