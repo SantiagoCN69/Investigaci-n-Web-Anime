@@ -183,29 +183,47 @@
   display: block;
   aspect-ratio: 1;
 }
-.logo-mark > img {
+.logo-mark--scroll {
+  /* Ajusta estos tres valores para variar el recorrido del logo. */
+  /* 12 ya supera holgadamente la pantalla sin exceder la textura de renderizado del navegador. */
+  --logo-scroll-max: 16;
+  --logo-scroll-x: -50vw;
+  --logo-scroll-y: -80vh;
+  position: absolute;
+  top: 50%;
+  right: 4vw;
+  width: min(38vw, 58vh, 500px);
+  opacity: calc(0.7 * (1 - var(--logo-fade, 0)));
+  transform: translateX(calc(var(--hero-scroll, 0) * var(--logo-scroll-x)))
+    translateY(calc(-50% + var(--hero-scroll, 0) * var(--logo-scroll-y)))
+    scale(calc(1 + var(--hero-scroll, 0) * (var(--logo-scroll-max) - 1)));
+  transform-origin: 54% 50%;
+  will-change: auto;
+}
+.logo-mark--scroll .logo-orbit {
+  /* La órbita decorativa no acompaña bien el scroll inverso; se omite en esta escena. */
+  display: none;
+}
+.logo-mark.logo-mark--scroll > svg {
+  /* Evita que el clip-path de la animación de entrada recorte el SVG al volver hacia arriba. */
+  animation: none;
+  clip-path: none;
+  opacity: 1;
+  transform: none;
+}
+.hero-title--scroll {
+  /* Hace que el texto continúe subiendo durante el tramo fijo del hero. */
+  transform: translateY(calc(var(--hero-scroll, 0) * -75vh));
+  opacity: max(0, calc(1 - var(--hero-scroll, 0) * 1.25));
+  will-change: transform, opacity;
+}
+.logo-mark > svg {
   display: block;
   width: 100%;
   height: auto;
 }
-.logo-mark--animated > img {
+.logo-mark--animated > svg {
   animation: logo-arrive 1.8s var(--ease-out-expo) both;
-}
-.logo-trace {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    110deg,
-    transparent 30%,
-    var(--color-accent-hi) 48%,
-    var(--color-paper) 52%,
-    transparent 70%
-  );
-  background-size: 300% 100%;
-  -webkit-mask: url("/assets/b3fd1.svg") center / contain no-repeat;
-  mask: url("/assets/b3fd1.svg") center / contain no-repeat;
-  opacity: 0;
-  animation: logo-trace 2.4s var(--ease-out-expo) 0.15s 1 both;
 }
 .logo-orbit {
   position: absolute;
@@ -215,6 +233,34 @@
   border-block-end-color: rgb(158 65 211 / 0.08);
   border-radius: 50%;
   animation: logo-orbit 3.6s var(--ease-out-expo) 1.2s 1 both;
+}
+
+/* Producto entra durante la segunda mitad del recorrido del logo. */
+#producto {
+  --product-start-scale: 0.3;
+  position: relative;
+  z-index: 2;
+  opacity: calc(0.12 + var(--product-scroll, 0) * 0.88);
+  transform: scale(
+    calc(var(--product-start-scale) + var(--product-scroll, 0) * (1 - var(--product-start-scale)))
+  );
+  transform-origin: center top;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 767px) {
+  .logo-mark--scroll {
+    top: 18vh;
+    right: -24vw;
+    width: 82vw;
+    opacity: 0.2;
+    transform: none;
+  }
+  .hero-title--scroll,
+  #producto {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes logo-arrive {
   from {
@@ -231,22 +277,6 @@
 @keyframes logo-orbit {
   to {
     transform: rotate(360deg);
-  }
-}
-@keyframes logo-trace {
-  0% {
-    opacity: 0;
-    background-position: 120% 0;
-  }
-  18% {
-    opacity: 0.95;
-  }
-  75% {
-    opacity: 0.65;
-  }
-  100% {
-    opacity: 0;
-    background-position: -20% 0;
   }
 }
 @keyframes rise {
@@ -876,8 +906,6 @@
   color: var(--color-accent-hi);
 }
 
-
-
 .continuity-shot img {
   display: block;
   width: 100%;
@@ -932,20 +960,8 @@
   overflow-x: auto;
   scroll-snap-type: x proximity;
   scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent 0,
-    black 6%,
-    black 94%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0,
-    black 6%,
-    black 94%,
-    transparent 100%
-  );
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, black 6%, black 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, black 6%, black 94%, transparent 100%);
 }
 
 .resource-marquee::-webkit-scrollbar {
@@ -997,7 +1013,7 @@
   /* .section-standard {
     padding-block: 9rem;
   } */
-/* 
+  /* 
   .section-immersive {
     padding-block: 11rem;
   } */
@@ -1461,8 +1477,17 @@
   html {
     scroll-behavior: auto;
   }
-  .logo-mark--animated > img,
-  .logo-trace,
+  .logo-mark--scroll {
+    transform: translateY(-50%) scale(1);
+  }
+  .hero-title--scroll {
+    transform: none;
+  }
+  #producto {
+    opacity: 1;
+    transform: none;
+  }
+  .logo-mark--animated > svg,
   .logo-orbit {
     animation: none;
   }

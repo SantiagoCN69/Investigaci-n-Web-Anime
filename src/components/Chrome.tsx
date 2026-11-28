@@ -62,10 +62,10 @@ export function Nav() {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header className="fixed inset-x-0 top-0 z-50 isolate">
       <div
         inert={hidden && !open}
-        className={`transition-[background,backdrop-filter,translate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${solid ? "bg-ink/80 backdrop-blur-md" : ""} ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}
+        className={`transition-[background,translate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${solid ? "bg-ink/95" : ""} ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}
       >
         <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-6 md:px-10">
           <a href="#top" data-action className="flex min-h-11 items-center gap-2.5">

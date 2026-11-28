@@ -1,29 +1,48 @@
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { LogoMark } from "./Logo";
 import { ScrollTitle, SectionHead, wrap } from "./Chrome";
 import { Reveal, WordScrub, useInView, useScrollProgress } from "../hooks";
 
 export function Hero() {
+  // Calcula progreso sin fijar ni bloquear la página.
+  const heroRef = useScrollProgress<HTMLElement>("sticky", (progress) => {
+    const productProgress = Math.min(1, Math.max(0, (progress - 0.5) / 0.5));
+    const logoFade = Math.min(1, Math.max(0, (progress - 0.85) / 0.15));
+    document.documentElement.style.setProperty("--hero-scroll", progress.toFixed(4));
+    document.documentElement.style.setProperty("--product-scroll", productProgress.toFixed(4));
+    document.documentElement.style.setProperty("--logo-fade", logoFade.toFixed(4));
+  });
+
+  useEffect(
+    () => () => {
+      document.documentElement.style.setProperty("--hero-scroll", "0");
+      document.documentElement.style.setProperty("--product-scroll", "0");
+      document.documentElement.style.setProperty("--logo-fade", "0");
+    },
+    [],
+  );
+
   return (
     <section
+      ref={heroRef}
       id="top"
-      className="items-end md:items-center relative flex min-h-[100svh] overflow-hidden pb-20 md:pb-12 pt-28 md:pb-16"
+      className="relative min-h-[170svh] max-md:min-h-[100svh]"
     >
-      <div className="pointer-events-none absolute right-[4vw] top-1/2 w-[min(38vw,58vh,500px)] -translate-y-1/2 opacity-70 max-md:-right-[24vw] max-md:top-[18vh] max-md:w-[82vw] max-md:translate-y-0 max-md:opacity-20">
-        <LogoMark animate className="w-full" />
-      </div>
-      <div className={`${wrap} relative`}>
-        <h1 className="font-display max-w-[13ch] text-[clamp(3.1rem,8vw,7.8rem)] font-extrabold leading-[0.9] tracking-[-0.055em]">
-          {["El anime no solo", "se consume.", "Se habita."].map((l, i) => (
-            <span key={l} className="block overflow-hidden pb-[0.08em]">
-              <span className="line-in block">
-                <span style={{ ["--d" as string]: `${i * 120}ms` }}>
-                  {i === 2 ? <em className="not-italic text-accent-hi">{l}</em> : l}
+      <div className="sticky top-0 flex h-[100svh] items-end pb-20 pt-28 max-md:static md:items-center md:pb-16">
+        <LogoMark animate className="logo-mark--scroll pointer-events-none" />
+        <div className={`${wrap} relative`}>
+          <h1 className="hero-title--scroll font-display max-w-[13ch] text-[clamp(3.1rem,8vw,7.8rem)] font-extrabold leading-[0.9] tracking-[-0.055em]">
+            {["El anime no solo", "se consume.", "Se habita."].map((l, i) => (
+              <span key={l} className="block overflow-hidden pb-[0.08em]">
+                <span className="line-in block">
+                  <span style={{ ["--d" as string]: `${i * 120}ms` }}>
+                    {i === 2 ? <em className="not-italic text-accent-hi">{l}</em> : l}
+                  </span>
                 </span>
               </span>
-            </span>
-          ))}
-        </h1>
+            ))}
+          </h1>
+        </div>
       </div>
     </section>
   );
@@ -535,7 +554,7 @@ function GlobalReachGraphic() {
 
 export function Producto() {
   return (
-    <section id="producto" className={`${wrap} pt-12 md:pt-16`}>
+    <section id="producto" className={`${wrap} pt-12 md:-mt-[40svh] md:pt-16`}>
       <div className="grid gap-8 md:grid-cols-12 md:items-end">
         <div className="md:col-span-6">
           <ScrollTitle className="max-w-[12ch] text-[clamp(2.4rem,5.4vw,4.8rem)] font-semibold">
