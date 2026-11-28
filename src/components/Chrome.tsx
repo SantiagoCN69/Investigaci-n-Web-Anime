@@ -140,11 +140,7 @@ export function SectionHead({
         {title}
       </ScrollTitle>
       {lead && (
-        <p
-          className={`mt-6 max-w-[56ch] text-lg text-mute${centered ? " mx-auto" : ""}`}
-        >
-          {lead}
-        </p>
+        <p className={`mt-6 max-w-[56ch] text-lg text-mute${centered ? " mx-auto" : ""}`}>{lead}</p>
       )}
     </div>
   );
@@ -246,7 +242,9 @@ export function Footer() {
             <div
               role="link"
               tabIndex={0}
-              onClick={() => window.open("https://ani.zenlite.workers.dev/", "_blank", "noreferrer")}
+              onClick={() =>
+                window.open("https://ani.zenlite.workers.dev/", "_blank", "noreferrer")
+              }
               onKeyDown={(e) => {
                 if (e.key === "Enter")
                   window.open("https://ani.zenlite.workers.dev/", "_blank", "noreferrer");
@@ -272,7 +270,9 @@ export function Footer() {
                 />
               </button>
               <span className="mono text-accent-hi">WAPP en línea</span>
-              <span className="mt-5 block break-all text-lg font-medium">ani.zenlite.workers.dev</span>
+              <span className="mt-5 block break-all text-lg font-medium">
+                ani.zenlite.workers.dev
+              </span>
               <span className="mono mt-.5 block text-right text-xs text-accent-hi opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                 abrir ↗
               </span>
