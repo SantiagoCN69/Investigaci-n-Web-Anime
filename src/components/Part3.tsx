@@ -290,7 +290,7 @@ export function UX() {
           <div className="md:col-span-7">
             <Reveal>
               <p className="font-display max-w-[32ch] text-[clamp(1.6rem,3.2vw,2.8rem)] font-medium leading-[1.18] tracking-[-0.02em]">
-                La portada prioriza episodios a continuar viedo, recientes y próximos. El
+                La portada prioriza episodios a continuar viendo, recientes y próximos. El
                 objetivo no es mostrar más contenido, sino hacer visible el siguiente paso.
               </p>
             </Reveal>

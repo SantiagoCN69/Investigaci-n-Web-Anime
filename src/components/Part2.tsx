@@ -49,7 +49,7 @@ export function Demografia() {
       <div className={wrap}>
         <SectionHead
           title="Joven, digital y exigente."
-          lead="Población universitaria de Cartagena · n = 350."
+          lead="Estudio realizado con población universitaria n=350"
         />
         <div className="grid gap-16 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-5">
