@@ -49,10 +49,19 @@ const reporteMateo = [
   "General: probé la barra de recomendación de anime y el anime que escogí para revisar y probar fue One Piece. Mi experiencia fue muy buena encontrando animes bastante buenos que no están, por ejemplo, en Netflix. En general la página va fluida y funciona bastante bien.",
 ];
 
+const reporteSantiago = [
+  "Búsqueda: busqué muchos animes y todos los que buscaba me aparecían.",
+  "Listas: iniciar sesión fue muy fácil y rápido.",
+  "Directorios: los filtros funcionan bien y el diseño es muy bonito. Me gusta mucho el morado de la página porque le da un toque único y se ve muy bien.",
+  "Reproducción: pude cambiar de capítulos y marcar episodios que ya me había visto y vi que todo funcionaba correctamente.",
+  "General: al principio busqué Black Clover para revisar si estaban los últimos capítulos que habían salido y me sorprendió que sí estaban. De verdad la página está bien diseñada y me gustó bastante.",
+];
+
 const participantes: { n: number; nombre?: string; edad?: number; reporte?: string[] }[] = [
   { n: 1, nombre: "Sebastián Almanza", edad: 20, reporte: reporteSebastian },
   { n: 2, nombre: "Sofía Alejandra", edad: 19, reporte: reporteSofia },
   { n: 3, nombre: "Mateo Betancourt", edad: 18, reporte: reporteMateo },
+  { n: 4, nombre: "Santiago Herrera", edad: 18, reporte: reporteSantiago },
 ];
 
 const PARTICIPANT_TONES = ["#9e41d3", "#f2a93b", "#3ec6d8", "#e86a92", "#d5a9f0"];
