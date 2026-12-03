@@ -7,7 +7,18 @@ export function Hero() {
   // Calcula progreso sin fijar ni bloquear la página.
   const heroRef = useScrollProgress<HTMLElement>("sticky", (progress) => {
     const productProgress = Math.min(1, Math.max(0, (progress - 0.5) / 0.5));
-    const logoFade = Math.min(1, Math.max(0, (progress - 0.85) / 0.15));
+    // El fade inicia al 85% del recorrido del hero y llega a 0 ~30vh
+    // después de que la sección termina de cruzar el viewport.
+    const hero = heroRef.current;
+    let logoFade = 0;
+    if (hero) {
+      const vh = window.innerHeight;
+      const range = Math.max(1, hero.offsetHeight - vh);
+      const scrolled = Math.max(0, -hero.getBoundingClientRect().top);
+      const fadeStart = 0.85 * range;
+      const fadeEnd = range + 0.3 * vh;
+      logoFade = Math.min(1, Math.max(0, (scrolled - fadeStart) / (fadeEnd - fadeStart)));
+    }
     document.documentElement.style.setProperty("--hero-scroll", progress.toFixed(4));
     document.documentElement.style.setProperty("--product-scroll", productProgress.toFixed(4));
     document.documentElement.style.setProperty("--logo-fade", logoFade.toFixed(4));
