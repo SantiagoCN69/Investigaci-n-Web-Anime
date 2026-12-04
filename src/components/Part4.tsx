@@ -57,11 +57,21 @@ const reporteSantiago = [
   "General: al principio busqué Black Clover para revisar si estaban los últimos capítulos que habían salido y me sorprendió que sí estaban. De verdad la página está bien diseñada y me gustó bastante.",
 ];
 
+const reporteOtort = [
+  "Prueba de busqueda: ME parecio bacano la barra de carga con IA de la busqueda pero la hice en recomendaciones y no encontro el anime que le puse, escribi charlote y charlotte (osea probe dos versiones) pero no logro rastrearla, sugirio unas X ahi pero no la que queria.",
+  "Prueba de listas: funciono sin problema.",
+  "Prueba de directorios: Funcionaron bien, pero supongo que arrastra los recientes y no contiene animes mas viejos como charlotte.",
+  "Prueba de reproducción: Sin problema, funciona fluido.",
+  "Prueba visual: Todo ok, me gusto que pude cambiar el color del sitio, por defecto estaba morado pero lo cambie azul, quedo bacano.",
+  "El sitio es super y que se le puedan agregar otros contenidos no anime, es muy ganador; para gustos particulares. miento miento la busqueda la hice en recomendaciones y por eso no funciono pero en el buscador del directorio si 10/10",
+];
+
 const participantes: { n: number; nombre?: string; edad?: number; reporte?: string[] }[] = [
   { n: 1, nombre: "Sebastián Almanza", edad: 20, reporte: reporteSebastian },
   { n: 2, nombre: "Sofía Alejandra", edad: 19, reporte: reporteSofia },
   { n: 3, nombre: "Mateo Betancourt", edad: 18, reporte: reporteMateo },
   { n: 4, nombre: "Santiago Herrera", edad: 18, reporte: reporteSantiago },
+  { n: 5, nombre: "Steven Sánchez", reporte: reporteOtort },
 ];
 
 const PARTICIPANT_TONES = ["#9e41d3", "#f2a93b", "#3ec6d8", "#e86a92", "#d5a9f0"];
