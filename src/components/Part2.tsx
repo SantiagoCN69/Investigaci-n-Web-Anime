@@ -310,7 +310,7 @@ const opp: [string, [string, string][]][] = [
       ],
       [
         "Experiencia de uso",
-        "Tras la eliminación total y reseñas por parte de la plataforma en 2024, el recorrido perdió su componente comunitario y es ahora de consumo estrictamente aislado.",
+        "Tras la eliminación total y reseñas por parte de la plataforma en 2024, el recorrido perdió su componente comunitario y es ahora de consumo estrictamente aislado, sin vínculos ni conversación en torno al catálogo.",
       ],
     ],
   ],

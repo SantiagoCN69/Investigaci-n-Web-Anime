@@ -27,6 +27,10 @@ const funcs = [
     "Personalizar",
     "Tema, densidad y navegación se ajustan sin alterar la estructura del catálogo.",
   ],
+  [
+    "Conectar",
+    "Una red de amigos con presencia, chat y enlaces de invitación convierte el consumo aislado en compañía compartida alrededor del mismo catálogo.",
+  ],
 ];
 
 type ShotZoomInfo = {
@@ -195,10 +199,10 @@ export function Solucion() {
   );
 }
 
-const FUNC_TONES = ["#9e41d3", "#f2a93b", "#3ec6d8", "#e86a92"];
+const FUNC_TONES = ["#9e41d3", "#f2a93b", "#3ec6d8", "#e86a92", "#d5a9f0"];
 
-const MAP_ENDS = [143, 448, 752, 1057];
-const MAP_SWAY = [0.55, 0.95, 0.8, 1.15];
+const MAP_ENDS = [110, 350, 590, 830, 1070];
+const MAP_SWAY = [0.55, 0.95, 0.8, 1.15, 0.7];
 const MAP_START_SPREAD = 0.1;
 
 const MAP_VIEW_TOP = -100;
@@ -218,7 +222,7 @@ export function Funcionalidades() {
     <section className={`${wrap} section-compact`}>
       <SectionHead
         title="Menos fricción. Más control."
-        lead="Cuatro decisiones convierten los hallazgos de la investigación en comportamiento de producto."
+        lead="Cinco decisiones convierten los hallazgos de la investigación en comportamiento de producto."
         centered
         titleClassName="scroll-title--full"
       />
@@ -259,7 +263,7 @@ export function Funcionalidades() {
             </g>
           </svg>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 md:gap-5">
+        <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 md:gap-5">
           {funcs.map(([t, d], i) => (
             <Reveal key={t} delay={i * 90} className="h-full">
               <div
@@ -273,6 +277,86 @@ export function Funcionalidades() {
               </div>
             </Reveal>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const social: [string, string][] = [
+  [
+    "Vínculos",
+    "Cada usuario tiene un código de amigo. La búsqueda funciona por nombre o por código, y las solicitudes recibidas y enviadas se pueden aceptar, rechazar o eliminar sin salir del recorrido.",
+  ],
+  [
+    "Presencia",
+    "La lista muestra quién está en línea, qué anime está viendo cada amigo, el último mensaje, los mensajes no leídos y la confirmación de lectura.",
+  ],
+  [
+    "Chat con contexto",
+    "La conversación admite texto, recomendaciones de anime y capítulos concretos: proponer un título o un episodio no exige copiar enlaces ni salir del chat.",
+  ],
+  [
+    "Historial inteligente",
+    "Los últimos mensajes se conservan en el dispositivo. Al volver a un chat reciente, AniZen usa el último mensaje guardado como referencia y solo recibe los nuevos; si el caché caducó o alguien vació la conversación, una sincronización completa restaura el historial.",
+  ],
+  [
+    "Notificaciones",
+    "Contador de solicitudes y mensajes no leídos en el icono de Amigos, alerta dentro de la página cuando llega un mensaje y push del navegador cuando están autorizadas. Los tokens se actualizan de forma controlada para evitar escrituras innecesarias.",
+  ],
+  [
+    "Acceso sin fricción",
+    "Inicio de sesión con Google One Tap: si Google reconoce una sesión elegible, el acceso es automático; en otros casos se muestra el flujo habitual sin obligar a abrir el popup.",
+  ],
+  [
+    "Enlaces que invitan",
+    "Compartir desde Amigos genera un enlace específico que conserva el contexto: el anime o el capítulo viaja junto a una invitación personal, y quien lo abre puede agregar a quien invitó directamente.",
+  ],
+];
+
+export function Comunidad() {
+  return (
+    <section id="comunidad" className="section-standard border-t border-line bg-ink-2">
+      <div className={wrap}>
+        <SectionHead
+          title={
+            <>
+              Ver anime es mejor{" "}
+              <span className="text-accent-hi">en compañía.</span>
+            </>
+          }
+          lead="AniZen recupera la capa social que el consumo aislado fue eliminando: vínculos, presencia y conversación alrededor del mismo catálogo."
+        />
+        <div className="grid gap-12 md:grid-cols-12 md:gap-10">
+          <div className="md:col-span-5">
+            <Reveal>
+              <p className="font-display max-w-[32ch] text-[clamp(1.6rem,3.2vw,2.8rem)] font-medium leading-[1.18] tracking-[-0.02em]">
+                Ninguna plataforma combina el catálogo completo con una red de amigos
+                que sabe qué estás viendo.
+              </p>
+              <div className="mt-8 border border-line bg-paper/[0.03] p-5">
+                <span className="mono text-accent-hi">enlace con contexto</span>
+                <code className="mt-3 block break-all text-sm leading-relaxed text-paper/85">
+                  ani.zenlite.workers.dev/?ver=vinland-saga&amp;episode=12&amp;invita=8f3k2
+                </code>
+              </div>
+            </Reveal>
+          </div>
+          <div className="md:col-span-7">
+            <ul>
+              {social.map(([t, d], i) => (
+                <Reveal
+                  as="li"
+                  key={t}
+                  delay={i * 60}
+                  className="grid gap-2 border-t border-line py-6 last:border-b sm:grid-cols-[10rem_1fr] sm:items-baseline"
+                >
+                  <span className="mono text-accent-hi">{t}</span>
+                  <p className="text-sm leading-relaxed text-mute md:text-base">{d}</p>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -452,12 +536,12 @@ const tech: [string, ReactNode, string][] = [
   ],
   [
     "Base de datos",
-    "Almacena en Firebase Firestore la información de usuarios, progreso de reproducción por episodio, listas y metadatos del catálogo.",
+    "Almacena en Firebase Firestore la información de usuarios, progreso de reproducción por episodio, listas, amistades, mensajes y metadatos del catálogo.",
     "/assets/3444c.svg",
   ],
   [
     "Nube & PWA",
-    "Despliegue distribuido y almacenamiento en caché. Experiencia instalable como PWA y accesible desde cualquier navegador.",
+    "Despliegue distribuido y almacenamiento en caché. Experiencia instalable como PWA, con notificaciones push del navegador y accesible desde cualquier dispositivo.",
     "/assets/65ffa.svg",
   ],
 ];
@@ -548,6 +632,12 @@ const concl = [
     "descubrimiento",
     "Filtros específicos y recomendaciones como alcance del proyecto.",
     "text-cyan",
+  ],
+  [
+    "Aislamiento",
+    "vínculos",
+    "Amigos con presencia, chat y enlaces de invitación: la capa social que el consumo legal abandonó.",
+    "text-rose",
   ],
 ];
 

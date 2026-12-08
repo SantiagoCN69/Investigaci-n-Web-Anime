@@ -9,6 +9,7 @@ export const NAV = [
   ["referentes", "Referentes"],
   ["usuarios", "Usuarios"],
   ["solucion", "AniZen"],
+  ["comunidad", "Comunidad"],
   ["pruebas", "Pruebas"],
   ["fuentes", "Fuentes"],
 ] as const;

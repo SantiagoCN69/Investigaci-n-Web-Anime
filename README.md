@@ -35,7 +35,7 @@ AniZen es el resultado del estudio: una propuesta de producto digital sobre el e
 | 📊 **Consumo** | Hábitos, demografía y necesidades de la audiencia |
 | 🧩 **Referentes** | Análisis comparativo de plataformas existentes |
 | 👤 **Perfiles & Oportunidades** | Segmentación de usuarios y nichos detectados |
-| 💡 **Solución & Funcionalidades** | Propuesta de AniZen, IA y arquitectura de bases |
+| 💡 **Solución & Funcionalidades** | Propuesta de AniZen, comunidad, IA y arquitectura de bases |
 | 🧪 **Pruebas** | Validación del prototipo y conclusiones |
 
 ## 🛠️ Stack

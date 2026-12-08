@@ -4,6 +4,7 @@ import { Demografia, Necesidades, Perfiles, Oportunidades } from "./components/P
 import {
   Solucion,
   Funcionalidades,
+  Comunidad,
   UX,
   IA,
   Bases,
@@ -43,6 +44,7 @@ export default function App() {
         <Oportunidades />
         <Solucion />
         <Funcionalidades />
+        <Comunidad />
         <UX />
         <IA />
         <Bases />
