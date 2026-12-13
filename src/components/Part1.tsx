@@ -573,8 +573,9 @@ export function Producto() {
           </ScrollTitle>
         </div>
         <p className="max-w-[48ch] text-lg text-mute md:col-span-5 md:col-start-8">
-          AniZen convierte los hallazgos en una portada que permite descubrir, retomar y organizar
-          anime sin abandonar el mismo recorrido.
+          AniZen —<span className="text-paper">anime + zen</span>, la calma de ver sin
+          fricción— convierte los hallazgos en una portada que permite descubrir, retomar y
+          organizar anime sin abandonar el mismo recorrido.
         </p>
       </div>
 
